@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Herrera's Gym | Aquí Todas Brillamos · Mexicali</title>
+  <meta name="description" content="Herrera's Gym en Plaza Náay, Victoria Residencial, Mexicali. Abierto hasta las 10:30 p.m. Atención personalizada, coaches y comunidad solidaria." />
+  <style>
+    :root {
+      --bg: #070709;
+      --surface: #111015;
+      --line: #262230;
+      --text: #fff7fc;
+      --muted: #b8adc2;
+      --pink: #ec4899;
+      --pink-glow: rgba(236, 72, 153, 0.34);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    .topbar {
+      border-bottom: 1px solid var(--line);
+      background: rgba(7, 7, 9, 0.88);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-size: 0.92rem;
+    }
+    .brand-link img {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--pink);
+    }
+    .top-actions { display: flex; align-items: center; gap: 20px; font-size: 0.86rem; color: var(--muted); }
+    .top-actions a:hover { color: #fff; }
+    .btn-neon {
+      background: var(--pink);
+      color: #fff !important;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      box-shadow: 0 0 20px var(--pink-glow);
+    }
+
+    /* Hero centrado con anillo luminoso alrededor del logo */
+    .center-hero {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 68px 24px 56px;
+      text-align: center;
+    }
+    .logo-ring {
+      width: 210px;
+      height: 210px;
+      margin: 0 auto 28px;
+      border-radius: 50%;
+      padding: 6px;
+      background: #000;
+      box-shadow: 0 0 42px var(--pink-glow), inset 0 0 18px var(--pink-glow);
+      border: 2px solid var(--pink);
+    }
+    .logo-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+    .rating-pill {
+      display: inline-block;
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #f9a8d4;
+      border: 1px solid rgba(236, 72, 153, 0.45);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    .center-hero h1 {
+      font-size: clamp(2.1rem, 5vw, 3.3rem);
+      line-height: 1.08;
+      font-weight: 900;
+      margin-bottom: 14px;
+    }
+    .center-hero h1 em {
+      font-style: normal;
+      color: #f472b6;
+    }
+    .center-hero p {
+      color: var(--muted);
+      max-width: 620px;
+      margin: 0 auto 28px;
+      font-size: 1.02rem;
+    }
+    .hero-cta { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+    .btn-line {
+      border: 1px solid var(--line);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+    .btn-line:hover { border-color: var(--pink); }
+
+    /* Cuadrícula de 2 columnas con borde rosa superior */
+    .section { max-width: 1080px; margin: 0 auto; padding: 56px 24px; }
+    .section-title {
+      text-align: center;
+      margin-bottom: 34px;
+    }
+    .section-title h2 { font-size: 1.75rem; margin-bottom: 6px; }
+    .section-title p { color: var(--muted); font-size: 0.94rem; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+    .feature-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--pink);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .feature-box h3 { font-size: 1.08rem; margin-bottom: 8px; color: #fff; }
+    .feature-box p { color: var(--muted); font-size: 0.93rem; }
+
+    /* Reseñas en formato de 2 tarjetas amplias */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .rev-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 22px;
+    }
+    .stars { color: #f472b6; font-size: 0.9rem; margin-bottom: 10px; }
+    .rev-card p { font-size: 0.92rem; color: #e9e2ef; margin-bottom: 12px; }
+    .rev-author { font-size: 0.8rem; color: var(--muted); font-weight: 700; }
+
+    /* Bloque de ubicación y cita */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .info-row { padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 0.92rem; }
+    .info-row strong { display: block; color: #f9a8d4; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 3px; }
+    .map-frame {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      min-height: 340px;
+    }
+    .map-frame iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 340px;
+      border: 0;
+      filter: invert(93%) hue-rotate(195deg) contrast(95%);
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    @media (max-width: 820px) {
+      .two-col, .reviews-grid, .contact-grid { grid-template-columns: 1fr; }
+      .top-actions .hide-sm { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-link" href="#">
+        <img src="./assets/logo.jpg" alt="Herrera's Gym logo" />
+        <span>Herrera's Gym</span>
+      </a>
+      <div class="top-actions">
+        <a class="hide-sm" href="#enfoque">Enfoque</a>
+        <a class="hide-sm" href="#opiniones">Opiniones</a>
+        <a class="hide-sm" href="#visita">Ubicación</a>
+        <a class="btn-neon" href="https://wa.me/526863362218?text=Hola%20Herrera's%20Gym%2C%20me%20gustar%C3%ADa%20solicitar%20informes." target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="center-hero">
+    <div class="logo-ring">
+      <img src="./assets/logo.jpg" alt="Herrera's Gym — Aquí Todas Brillamos" />
+    </div>
+    <div class="rating-pill">★ 5.0 (14 opiniones) · Abierto hasta las 10:30 p.m.</div>
+    <h1>Aquí todas brillamos.<br /><em>Entrena con apoyo real.</em></h1>
+    <p>
+      En <strong>Herrera's Gym</strong> (Plaza Náay, Victoria Residencial, Mexicali) te acompañamos en cada sesión con coaches atentas, corrección de postura y un ambiente positivo y solidario.
+    </p>
+    <div class="hero-cta">
+      <a class="btn-neon" href="https://wa.me/526863362218?text=Hola%20Herrera's%20Gym%2C%20quiero%20agendar%20una%20visita%20o%20pedir%20informes." target="_blank" rel="noopener">Pedir informes por WhatsApp</a>
+      <a class="btn-line" href="tel:+526863362218">Llamar al 686 336 2218</a>
+    </div>
+  </section>
+
+  <section class="section" id="enfoque">
+    <div class="section-title">
+      <h2>¿Por qué entrenar en Herrera's Gym?</h2>
+      <p>Acompañamiento cercano para avanzar a tu propio ritmo en Mexicali</p>
+    </div>
+    <div class="two-col">
+      <div class="feature-box">
+        <h3>Atención Personalizada y Postura</h3>
+        <p>Coaches pendientes de cada persona en cada clase, adaptando rutinas a tus capacidades y apoyando con la postura correcta en cada ejercicio.</p>
+      </div>
+      <div class="feature-box">
+        <h3>Motivación y Comunidad Solidaria</h3>
+        <p>Un espacio limpio y de buena vibra donde te motivan desde el primer día, ya sea que inicies desde cero o busques constancia física y mental.</p>
+      </div>
+      <div class="feature-box">
+        <h3>Bienestar Físico y Emocional</h3>
+        <p>Entrenamientos pensados para ganar energía, liberar estrés y notar cambios progresivos sin presiones innecesarias.</p>
+      </div>
+      <div class="feature-box">
+        <h3>Horario Extendido en Plaza Náay</h3>
+        <p>Abierto hasta las 10:30 p.m. en Anillo Periférico 535-Local 5, Victoria Residencial, 21395 Mexicali, B.C.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="opiniones" style="padding-top: 12px;">
+    <div class="section-title">
+      <h2>Lo que comparte la comunidad</h2>
+      <p>Calificación perfecta de 5.0 estrellas en Google Maps</p>
+    </div>
+    <div class="reviews-grid">
+      <article class="rev-card">
+        <div class="stars">★★★★★</div>
+        <p>“Noté muchos resultados: más energía, desestrés y cambio físico... en Herrera's Gym.”</p>
+        <div class="rev-author">Laura Glez · Local Guide</div>
+      </article>
+      <article class="rev-card">
+        <div class="stars">★★★★★</div>
+        <p>“Mi reconocimiento a las coach por su atención a cada una de nosotras en cada clase, apoyando siempre en corregir las posturas.”</p>
+        <div class="rev-author">Liz Lopez</div>
+      </article>
+      <article class="rev-card">
+        <div class="stars">★★★★★</div>
+        <p>“Atención demasiado personalizada, siempre te están motivando... yo jamás había hecho ejercicio, hoy me encanta ir.”</p>
+        <div class="rev-author">Emilia Hernandez Gil</div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="visita">
+    <div class="section-title">
+      <h2>Ubicación y contacto</h2>
+      <p>Plus Code: JM33+7J · Mexicali, Baja California</p>
+    </div>
+    <div class="contact-grid">
+      <div class="info-card">
+        <div>
+          <div class="info-row">
+            <strong>Dirección</strong>
+            Plaza Náay, Plaza Náay 535, Anillo Periferico 535-Local 5, Victoria Residencial, 21395 Mexicali, B.C.
+          </div>
+          <div class="info-row">
+            <strong>Horario</strong>
+            Abierto · Cierra a las 10:30 p.m.
+          </div>
+          <div class="info-row" style="border-bottom: none;">
+            <strong>Teléfono / WhatsApp</strong>
+            <a href="tel:+526863362218">686 336 2218</a>
+          </div>
+        </div>
+        <a class="btn-neon" style="text-align: center;" href="https://wa.me/526863362218?text=Hola%20Herrera's%20Gym%2C%20me%20gustar%C3%ADa%20visitar%20el%20gimnasio." target="_blank" rel="noopener">Escribir por WhatsApp</a>
+      </div>
+
+      <div class="map-frame">
+        <iframe
+          title="Mapa Herrera's Gym Mexicali"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Anillo+Periferico+535,+Victoria+Residencial,+21395+Mexicali,+B.C.&output=embed">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Herrera's Gym · Anillo Periferico 535-Local 5, Victoria Residencial, 21395 Mexicali, B.C. · Tel. 686 336 2218
+  </footer>
+</body>
+</html>
